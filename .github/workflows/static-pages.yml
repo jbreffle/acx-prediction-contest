@@ -28,6 +28,10 @@ jobs:
         run: |
           mv dist/index.html dist/app-index.txt
           cp .github/pages/index.html dist/index.html
+      - name: Record checksums for the website import
+        working-directory: dist
+        run: |
+          find app-index.txt assets data -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > checksums.txt
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
