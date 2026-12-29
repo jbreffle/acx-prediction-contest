@@ -63,8 +63,9 @@ The Streamlit app ```./streamlit/Home.py``` is deployed at
 
 ## Static app
 
-This repo also includes a generated static version of the app for GitHub Pages.
-Build it with:
+[Open the static app](https://blog.jbreffle.workers.dev/apps/acx-prediction-contest/).
+
+To build it locally, run
 
 ```bash
 uv run python scripts/build_static.py
@@ -73,10 +74,11 @@ uv run python scripts/build_static.py
 The command writes a deployable multi-file site to `dist/`.
 The static app keeps heavy calculations in the Python build step and renders
 navigation, controls, charts, and tables in the browser.
-The `Static Pages` GitHub Actions workflow builds `dist/` and deploys it with
-GitHub Pages; for this repository, the project Pages URL is expected to be
-<https://jbreffle.github.io/acx-prediction-contest/> once Pages is configured
-to use GitHub Actions.
+The `Static Pages` workflow sends visitors from the
+[old project link](https://jbreffle.github.io/acx-prediction-contest/)
+to the live app. It keeps the original HTML as `app-index.txt` alongside
+the assets and data for import into the website. Local builds still open
+directly from `dist/index.html` when served over HTTP.
 
 ## src
 

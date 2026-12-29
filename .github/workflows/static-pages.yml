@@ -24,6 +24,10 @@ jobs:
         run: uv sync --frozen
       - name: Build static app
         run: uv run python scripts/build_static.py
+      - name: Keep the build available and send visitors to the live app
+        run: |
+          mv dist/index.html dist/app-index.txt
+          cp .github/pages/index.html dist/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
